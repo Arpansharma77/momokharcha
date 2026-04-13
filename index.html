@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Momo Kharcha – Support Creators with Momo 🥟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --primary:#FF6B35;
+      --primary-light:#FF8C5A;
+      --primary-pale:#FFF0EB;
+      --dark:#1A1A2E;
+      --text:#1F2937;
+      --text-muted:#6B7280;
+      --border:#E5E7EB;
+      --bg:#F9FAFB;
+      --white:#FFFFFF;
+      --success:#10B981;
+      --card-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+    /* ── TOP NAV ── */
+    .topbar{
+      background:var(--white);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:100;
+      padding:0 24px;
+      height:60px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo-icon{
+      width:36px;height:36px;border-radius:10px;
+      background:linear-gradient(135deg,#FF6B35,#FF8C5A);
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;
+    }
+    .nav-logo-text{font-size:1.1rem;font-weight:800;color:var(--primary);}
+    .nav-actions{display:flex;align-items:center;gap:10px;}
+    .btn-sm{
+      padding:8px 18px;border-radius:8px;font-size:.85rem;font-weight:600;
+      cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+      transition:all .2s;
+    }
+    .btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--bg);color:var(--text);}
+    .btn-primary-sm{background:var(--primary);color:#fff;}
+    .btn-primary-sm:hover{background:var(--primary-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,107,53,.35);}
+
+    /* ── PROFILE COVER ── */
+    .cover-wrap{position:relative;height:220px;overflow:hidden;}
+    .cover-img{
+      width:100%;height:100%;object-fit:cover;
+      background:linear-gradient(135deg,#FF6B35 0%,#FF8C5A 40%,#FFD166 70%,#06D6A0 100%);
+    }
+    .cover-overlay{position:absolute;inset:0;background:rgba(0,0,0,.08);}
+
+    /* ── PROFILE BODY ── */
+    .profile-body{
+      max-width:1080px;margin:0 auto;
+      padding:0 20px 60px;
+    }
+
+    /* avatar row */
+    .avatar-row{
+      display:flex;align-items:flex-end;justify-content:space-between;
+      margin-top:-48px;margin-bottom:18px;
+      flex-wrap:wrap;gap:12px;
+    }
+    .profile-pic{
+      width:100px;height:100px;border-radius:50%;
+      background:linear-gradient(135deg,#FF6B35,#FF8C5A);
+      border:4px solid var(--white);
+      display:flex;align-items:center;justify-content:center;
+      font-size:42px;
+      box-shadow:0 4px 16px rgba(0,0,0,.15);
+      flex-shrink:0;
+    }
+    .avatar-actions{display:flex;gap:10px;padding-bottom:4px;flex-wrap:wrap;}
+    .btn-support{
+      background:var(--primary);color:#fff;
+      padding:11px 24px;border-radius:10px;font-size:.9rem;font-weight:700;
+      border:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+      transition:all .25s;box-shadow:0 4px 14px rgba(255,107,53,.35);
+    }
+    .btn-support:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.4);}
+    .btn-subscribe{
+      background:var(--white);color:var(--primary);
+      padding:11px 22px;border-radius:10px;font-size:.9rem;font-weight:700;
+      border:2px solid var(--primary);cursor:pointer;display:flex;align-items:center;gap:8px;
+      transition:all .25s;
+    }
+    .btn-subscribe:hover{background:var(--primary-pale);}
+    .btn-share{
+      background:var(--white);color:var(--text-muted);
+      padding:11px 16px;border-radius:10px;font-size:.9rem;font-weight:600;
+      border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:6px;
+      transition:all .2s;
+    }
+    .btn-share:hover{background:var(--bg);color:var(--text);}
+
+    /* profile info */
+    .profile-info-row{margin-bottom:24px;}
+    .profile-name{font-size:1.55rem;font-weight:800;color:var(--text);margin-bottom:4px;}
+    .profile-handle{font-size:.9rem;color:var(--text-muted);margin-bottom:10px;}
+    .profile-bio{font-size:.95rem;color:var(--text);line-height:1.65;max-width:600px;margin-bottom:14px;}
+    .profile-meta{display:flex;flex-wrap:wrap;gap:18px;font-size:.83rem;color:var(--text-muted);}
+    .profile-meta span{display:flex;align-items:center;gap:6px;}
+    .profile-meta i{color:var(--primary);}
+
+    /* stats bar */
+    .stats-bar{
+      display:flex;gap:28px;flex-wrap:wrap;
+      padding:16px 20px;background:var(--white);
+      border:1px solid var(--border);border-radius:12px;
+      margin-bottom:28px;
+    }
+    .stat-item{text-align:center;}
+    .stat-num{font-size:1.3rem;font-weight:800;color:var(--primary);}
+    .stat-lbl{font-size:.73rem;color:var(--text-muted);font-weight:500;margin-top:1px;}
+
+    /* ── TWO-COL LAYOUT ── */
+    .two-col{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;}
+
+    /* ── TABS ── */
+    .tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:24px;}
+    .tab{
+      padding:10px 20px;font-size:.88rem;font-weight:600;color:var(--text-muted);
+      cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;
+      transition:all .2s;
+    }
+    .tab.active{color:var(--primary);border-bottom-color:var(--primary);}
+    .tab:hover:not(.active){color:var(--text);}
+
+    /* ── POST CARD ── */
+    .post-card{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:14px;padding:24px;margin-bottom:16px;
+      box-shadow:var(--card-shadow);transition:box-shadow .2s;
+    }
+    .post-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.1);}
+    .post-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+    .post-avatar{
+      width:42px;height:42px;border-radius:50%;
+      background:linear-gradient(135deg,#FF6B35,#FF8C5A);
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;flex-shrink:0;
+    }
+    .post-author{font-size:.88rem;font-weight:700;}
+    .post-date{font-size:.75rem;color:var(--text-muted);margin-top:1px;}
+    .post-badge{
+      margin-left:auto;font-size:.7rem;font-weight:700;
+      padding:3px 10px;border-radius:20px;
+    }
+    .badge-free{background:#EFF6FF;color:#3B82F6;}
+    .badge-member{background:var(--primary-pale);color:var(--primary);}
+    .post-title{font-size:1.1rem;font-weight:800;margin-bottom:10px;line-height:1.4;}
+    .post-content{font-size:.88rem;color:#374151;line-height:1.7;margin-bottom:16px;}
+    .post-img{
+      width:100%;border-radius:10px;margin-bottom:16px;overflow:hidden;
+      height:180px;
+      background:linear-gradient(135deg,#FFF0EB,#FFD6C5);
+      display:flex;align-items:center;justify-content:center;font-size:3rem;
+    }
+    .post-footer{display:flex;align-items:center;gap:16px;padding-top:14px;border-top:1px solid var(--border);}
+    .post-action{
+      display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--text-muted);
+      cursor:pointer;transition:color .2s;padding:4px 8px;border-radius:6px;
+    }
+    .post-action:hover{color:var(--primary);background:var(--primary-pale);}
+    .post-action i{font-size:.85rem;}
+    .post-likes{
+      margin-left:auto;display:flex;align-items:center;gap:6px;
+      font-size:.82rem;color:var(--text-muted);
+    }
+
+    /* locked post */
+    .post-locked{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:14px;padding:24px;margin-bottom:16px;
+      box-shadow:var(--card-shadow);position:relative;overflow:hidden;
+    }
+    .lock-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to bottom,transparent 30%,rgba(255,255,255,.97) 60%,var(--white) 100%);
+      display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px;
+    }
+    .lock-box{text-align:center;}
+    .lock-box i{font-size:1.5rem;color:var(--primary);margin-bottom:8px;}
+    .lock-box p{font-size:.83rem;color:var(--text-muted);margin-bottom:12px;}
+    .lock-box .btn-unlock{
+      background:var(--primary);color:#fff;
+      padding:9px 22px;border-radius:8px;font-size:.85rem;font-weight:700;
+      border:none;cursor:pointer;transition:all .2s;
+    }
+    .lock-box .btn-unlock:hover{background:var(--primary-light);}
+
+    /* ── RIGHT SIDEBAR ── */
+    .sidebar-card{
+      background:var(--white);border:1px solid var(--border);
+      border-radius:14px;padding:22px;margin-bottom:16px;
+      box-shadow:var(--card-shadow);
+    }
+    .sidebar-title{font-size:.95rem;font-weight:800;margin-bottom:18px;color:var(--text);}
+
+    /* support box */
+    .momo-count-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+    .momo-btn{
+      width:52px;height:52px;border-radius:10px;border:2px solid var(--border);
+      background:var(--white);font-size:1rem;font-weight:700;cursor:pointer;
+      transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:1px;color:var(--text);
+    }
+    .momo-btn span{font-size:.6rem;color:var(--text-muted);}
+    .momo-btn:hover,.momo-btn.active{border-color:var(--primary);background:var(--primary-pale);color:var(--primary);}
+    .momo-btn.active span{color:var(--primary);}
+    .momo-custom{
+      flex:1;min-width:80px;height:52px;border-radius:10px;border:2px solid var(--border);
+      background:var(--white);font-size:.88rem;font-weight:600;padding:0 12px;
+      color:var(--text);outline:none;transition:border .2s;
+    }
+    .momo-custom:focus{border-color:var(--primary);}
+    .support-total{
+      font-size:.88rem;color:var(--text-muted);margin-bottom:12px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .support-total strong{color:var(--primary);font-size:1rem;}
+    .msg-input{
+      width:100%;border:1px solid var(--border);border-radius:10px;
+      padding:10px 14px;font-size:.85rem;resize:none;height:80px;
+      font-family:'Inter',sans-serif;color:var(--text);outline:none;
+      transition:border .2s;margin-bottom:14px;
+    }
+    .msg-input:focus{border-color:var(--primary);}
+    .name-input{
+      width:100%;border:1px solid var(--border);border-radius:10px;
+      padding:10px 14px;font-size:.85rem;
+      font-family:'Inter',sans-serif;color:var(--text);outline:none;
+      transition:border .2s;margin-bottom:14px;
+    }
+    .name-input:focus{border-color:var(--primary);}
+    .btn-pay{
+      width:100%;background:var(--primary);color:#fff;
+      border:none;border-radius:10px;padding:13px;
+      font-size:.95rem;font-weight:700;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:all .25s;box-shadow:0 4px 14px rgba(255,107,53,.3);
+    }
+    .btn-pay:hover{background:var(--primary-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,53,.4);}
+    .pay-note{text-align:center;font-size:.73rem;color:var(--text-muted);margin-top:10px;}
+    .pay-note i{color:var(--success);}
+
+    /* recent supporters */
+    .supporter-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+    .sup-avatar{
+      width:36px;height:36px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+    }
+    .sup-info{flex:1;}
+    .sup-name{font-size:.83rem;font-weight:700;}
+    .sup-msg{font-size:.75rem;color:var(--text-muted);margin-top:1px;}
+    .sup-time{font-size:.7rem;color:var(--text-muted);white-space:nowrap;}
+    .sup-momo{font-size:.78rem;color:var(--primary);font-weight:700;margin-top:1px;}
+
+    /* membership tiers */
+    .tier-card{
+      border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;
+      transition:all .2s;cursor:pointer;
+    }
+    .tier-card:hover{border-color:var(--primary);background:var(--primary-pale);}
+    .tier-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+    .tier-name{font-size:.88rem;font-weight:700;}
+    .tier-price{font-size:.88rem;font-weight:700;color:var(--primary);}
+    .tier-desc{font-size:.75rem;color:var(--text-muted);line-height:1.5;}
+    .tier-perks{margin-top:8px;display:flex;flex-direction:column;gap:3px;}
+    .tier-perk{font-size:.73rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;}
+    .tier-perk i{color:var(--success);font-size:.7rem;}
+
+    /* social links */
+    .social-links{display:flex;flex-direction:column;gap:8px;}
+    .social-link{
+      display:flex;align-items:center;gap:10px;padding:10px 12px;
+      border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);
+      font-size:.83rem;font-weight:500;transition:all .2s;
+    }
+    .social-link:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-pale);}
+    .social-link i{font-size:1rem;width:20px;text-align:center;}
+
+    /* ── MILESTONE BAR ── */
+    .milestone-card{
+      background:linear-gradient(135deg,#FFF0EB,#FFE4D6);
+      border:1px solid rgba(255,107,53,.2);
+      border-radius:14px;padding:20px;margin-bottom:16px;
+    }
+    .milestone-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+    .milestone-title{font-size:.9rem;font-weight:700;color:var(--primary);}
+    .milestone-count{font-size:.8rem;color:var(--text-muted);}
+    .milestone-progress{height:10px;background:rgba(255,107,53,.15);border-radius:5px;overflow:hidden;}
+    .milestone-fill{height:100%;background:linear-gradient(90deg,#FF6B35,#FF8C5A);border-radius:5px;width:68%;}
+    .milestone-foot{display:flex;justify-content:space-between;font-size:.73rem;color:var(--text-muted);margin-top:6px;}
+
+    /* ── FOOTER ── */
+    footer{
+      text-align:center;padding:28px 20px;
+      border-top:1px solid var(--border);background:var(--white);
+      font-size:.8rem;color:var(--text-muted);
+    }
+    footer a{color:var(--primary);text-decoration:none;font-weight:600;}
+    footer a:hover{text-decoration:underline;}
+
+    /* ── TOAST ── */
+    .toast{
+      position:fixed;bottom:24px;right:24px;z-index:999;
+      background:#1F2937;color:#fff;padding:12px 20px;border-radius:10px;
+      font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:10px;
+      box-shadow:0 8px 30px rgba(0,0,0,.2);
+      transform:translateY(80px);opacity:0;transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .toast.show{transform:translateY(0);opacity:1;}
+    .toast-icon{font-size:1.1rem;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .two-col{grid-template-columns:1fr;}
+      .sidebar-sticky{position:static;}
+    }
+    @media(max-width:600px){
+      .cover-wrap{height:150px;}
+      .profile-pic{width:80px;height:80px;font-size:32px;}
+      .profile-name{font-size:1.25rem;}
+      .avatar-actions{flex-wrap:wrap;}
+      .stats-bar{gap:16px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<nav class="topbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🥟</div>
+    <span class="nav-logo-text">MomoKharcha</span>
+  </a>
+  <div class="nav-actions">
+    <a href="#" class="btn-sm btn-ghost"><i class="fas fa-search"></i> Explore</a>
+    <a href="#" class="btn-sm btn-ghost">Log In</a>
+    <a href="#" class="btn-sm btn-primary-sm"><i class="fas fa-plus"></i> Create Page</a>
+  </div>
+</nav>
+
+<!-- ── COVER ── -->
+<div class="cover-wrap">
+  <div class="cover-img"></div>
+  <div class="cover-overlay"></div>
+</div>
+
+<!-- ── MAIN PROFILE BODY ── -->
+<div class="profile-body">
+
+  <!-- avatar + action row -->
+  <div class="avatar-row">
+    <div class="profile-pic">🥟</div>
+    <div class="avatar-actions">
+      <button class="btn-support" onclick="showToast('🥟','Thanks for supporting Momo Kharcha!')">
+        <span>🥟</span> Buy Momo
+      </button>
+      <button class="btn-subscribe" onclick="showToast('🔔','You subscribed to Momo Kharcha!')">
+        <i class="fas fa-bell"></i> Subscribe
+      </button>
+      <button class="btn-share" onclick="copyLink()">
+        <i class="fas fa-share-nodes"></i> Share
+      </button>
+    </div>
+  </div>
+
+  <!-- profile info -->
+  <div class="profile-info-row">
+    <div class="profile-name">Momo Kharcha 🥟</div>
+    <div class="profile-handle">momokharcha.com/profile/momokharcha</div>
+    <div class="profile-bio">
+      Nepal ko sabai bhanda mithho creator! 🇳🇵 I create content about food, travel, and everyday Nepali life.<br/>
+      Support me with a plate of momo and help me keep creating! 🙏
+    </div>
+    <div class="profile-meta">
+      <span><i class="fas fa-location-dot"></i> Kathmandu, Nepal</span>
+      <span><i class="fas fa-link"></i> youtube.com/momokharcha</span>
+      <span><i class="fas fa-calendar"></i> Creator since March 2024</span>
+    </div>
+  </div>
+
+  <!-- milestone bar -->
+  <div class="milestone-card">
+    <div class="milestone-header">
+      <span class="milestone-title">🎯 Milestone: 50 Subscribers</span>
+      <span class="milestone-count">34 / 50 Subscribers</span>
+    </div>
+    <div class="milestone-progress">
+      <div class="milestone-fill"></div>
+    </div>
+    <div class="milestone-foot">
+      <span>Keep going! 16 more to unlock NPR 50,000 reward 🚀</span>
+      <span>68%</span>
+    </div>
+  </div>
+
+  <!-- stats bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">34</div><div class="stat-lbl">Subscribers</div></div>
+    <div class="stat-item"><div class="stat-num">248</div><div class="stat-lbl">Momos Received 🥟</div></div>
+    <div class="stat-item"><div class="stat-num">12</div><div class="stat-lbl">Posts</div></div>
+    <div class="stat-item"><div class="stat-num">1.2K</div><div class="stat-lbl">Supporters</div></div>
+    <div class="stat-item"><div class="stat-num">NPR 24,800</div><div class="stat-lbl">Total Raised</div></div>
+  </div>
+
+  <!-- two-col layout -->
+  <div class="two-col">
+
+    <!-- LEFT: posts -->
+    <div>
+      <!-- tabs -->
+      <div class="tabs">
+        <div class="tab active">Posts</div>
+        <div class="tab">About</div>
+        <div class="tab">Shop</div>
+      </div>
+
+      <!-- post 1 – free -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">🥟</div>
+          <div>
+            <div class="post-author">Momo Kharcha</div>
+            <div class="post-date">April 13, 2026</div>
+          </div>
+          <span class="post-badge badge-free">Free</span>
+        </div>
+        <div class="post-img">🥟🍜🇳🇵</div>
+        <div class="post-title">Kathmandu ko sabai bhanda best momo places – 2026 List! 🥟</div>
+        <div class="post-content">
+          Namaskar sabaila! Aaja ma lyaeko chu Kathmandu ka top 10 momo places ko complete guide. From Thamel ko buff momo to Baneshwor ko C-momo — yaha sab xa!<br/><br/>
+          1. <strong>Boudha Momo Corner</strong> – Best jhol momo in the valley 🔥<br/>
+          2. <strong>Thamel Street Momo</strong> – Classic buff momo with spicy achar<br/>
+          3. <strong>Newari Momo House</strong> – Authentic newari flavors since 1995<br/>
+          Support garnu bhayo bhane ma auta naya video banauxu! 🙏
+        </div>
+        <div class="post-footer">
+          <span class="post-action" onclick="this.querySelector('i').style.color='#EF4444';this.querySelector('span').textContent='47'">
+            <i class="far fa-heart" style="transition:color .2s"></i><span>46</span>
+          </span>
+          <span class="post-action"><i class="far fa-comment"></i><span>18</span></span>
+          <span class="post-action"><i class="fas fa-share-nodes"></i><span>Share</span></span>
+          <div class="post-likes">
+            <span>🥟 12 momos received</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- post 2 – free -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">🥟</div>
+          <div>
+            <div class="post-author">Momo Kharcha</div>
+            <div class="post-date">April 10, 2026</div>
+          </div>
+          <span class="post-badge badge-free">Free</span>
+        </div>
+        <div class="post-title">Monthly Update – How your support is helping me! 🙏</div>
+        <div class="post-content">
+          Dhanyabad everyone! This month with your momo support, I was able to:<br/><br/>
+          ✅ Travel to Pokhara for content filming<br/>
+          ✅ Buy a new mic for better audio<br/>
+          ✅ Launch my new food vlog series<br/><br/>
+          Timro ek ek momo le mero sapana pura garxa. Thank you so much! 💛
+        </div>
+        <div class="post-footer">
+          <span class="post-action" onclick="this.querySelector('i').style.color='#EF4444';this.querySelector('span').textContent='89'">
+            <i class="far fa-heart" style="transition:color .2s"></i><span>88</span>
+          </span>
+          <span class="post-action"><i class="far fa-comment"></i><span>34</span></span>
+          <span class="post-action"><i class="fas fa-share-nodes"></i><span>Share</span></span>
+          <div class="post-likes"><span>🥟 28 momos received</span></div>
+        </div>
+      </div>
+
+      <!-- post 3 – members only locked -->
+      <div class="post-locked">
+        <div class="post-header">
+          <div class="post-avatar">🥟</div>
+          <div>
+            <div class="post-author">Momo Kharcha</div>
+            <div class="post-date">April 7, 2026</div>
+          </div>
+          <span class="post-badge badge-member">Members Only 🔒</span>
+        </div>
+        <div class="post-title">Secret Momo Recipe – Ma ghar ma yesari banauxa! 🤫</div>
+        <div class="post-content">
+          Lorem ipsum dolor sit amet consectetur. Arcu vel ornare pharetra lacinia nunc et ut. Pulvinar leo egestas amet amet nibh porta aliquam...
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-box">
+            <div><i class="fas fa-lock"></i></div>
+            <p>This post is for subscribers only.<br/>Subscribe to get exclusive content!</p>
+            <button class="btn-unlock" onclick="showToast('🔒','Subscribe to unlock this post!')">
+              <i class="fas fa-crown"></i> Subscribe to Unlock
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- post 4 – free -->
+      <div class="post-card">
+        <div class="post-header">
+          <div class="post-avatar">🥟</div>
+          <div>
+            <div class="post-author">Momo Kharcha</div>
+            <div class="post-date">April 2, 2026</div>
+          </div>
+          <span class="post-badge badge-free">Free</span>
+        </div>
+        <div class="post-title">Pokhara Travel Vlog is LIVE! Watch now 🏔️</div>
+        <div class="post-content">
+          Pokhara travel vlog finally out! From Phewa lake momos to Sarangkot sunrise — it was the most beautiful trip I have ever done. Watch on YouTube and don't forget to subscribe! 🎬<br/><br/>
+          <strong>🔗 Link:</strong> youtube.com/momokharcha/pokhara-vlog-2026
+        </div>
+        <div class="post-footer">
+          <span class="post-action" onclick="this.querySelector('i').style.color='#EF4444';this.querySelector('span').textContent='124'">
+            <i class="far fa-heart" style="transition:color .2s"></i><span>123</span>
+          </span>
+          <span class="post-action"><i class="far fa-comment"></i><span>56</span></span>
+          <span class="post-action"><i class="fas fa-share-nodes"></i><span>Share</span></span>
+          <div class="post-likes"><span>🥟 45 momos received</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: sidebar -->
+    <div class="sidebar-sticky">
+
+      <!-- Buy Momo box -->
+      <div class="sidebar-card">
+        <div class="sidebar-title">🥟 Buy Momo Kharcha a momo!</div>
+
+        <!-- momo count selector -->
+        <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px;">Select how many momos:</div>
+        <div class="momo-count-row">
+          <button class="momo-btn active" onclick="selectMomo(this,1)">🥟<span>×1</span></button>
+          <button class="momo-btn" onclick="selectMomo(this,3)">🥟<span>×3</span></button>
+          <button class="momo-btn" onclick="selectMomo(this,5)">🥟<span>×5</span></button>
+          <button class="momo-btn" onclick="selectMomo(this,10)">🥟<span>×10</span></button>
+          <input type="number" class="momo-custom" id="customMomo" placeholder="Custom" min="1" oninput="setCustom(this.value)"/>
+        </div>
+
+        <div class="support-total">
+          <span>Total:</span>
+          <strong id="totalAmt">NPR 100</strong>
+        </div>
+
+        <textarea class="msg-input" placeholder="Leave a message (optional)... e.g. Dherai ramro content, keep it up! 🙏"></textarea>
+        <input type="text" class="name-input" placeholder="Your name (or stay anonymous 🎭)"/>
+
+        <button class="btn-pay" onclick="showToast('🥟','Redirecting to eSewa payment...')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/ESewa_logo.png/120px-ESewa_logo.png" alt="eSewa" style="height:18px;filter:brightness(10);" onerror="this.style.display='none'"/>
+          Pay via eSewa
+        </button>
+        <div class="pay-note"><i class="fas fa-shield-halved"></i> Secure · Instant · Commission-free</div>
+      </div>
+
+      <!-- recent supporters -->
+      <div class="sidebar-card">
+        <div class="sidebar-title">💛 Recent Supporters</div>
+        <div class="supporter-row">
+          <div class="sup-avatar" style="background:linear-gradient(135deg,#FF6B35,#FF8C5A)">R</div>
+          <div class="sup-info
